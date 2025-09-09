@@ -1,0 +1,233 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GST Support Center — Link in Bio</title>
+  <style>
+    :root{ --accent:#2563eb; --accent-hover:#1d4ed8; --bg:#eff6ff; }
+    html,body{margin:0;padding:0;height:100%;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial; color:#111827;background:var(--bg);}
+    .container{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;}
+    .card{width:100%;max-width:720px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden;border:1px solid rgba(0,0,0,.05)}
+    .header{background:var(--accent);color:#fff;text-align:center;padding:32px 20px}
+    .avatar{width:96px;height:96px;border-radius:9999px;object-fit:cover;display:block;margin:0 auto 12px auto;border:4px solid rgba(255,255,255,.35);background:#1e293b;color:white;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:28px;letter-spacing:.5px}
+    h1{margin:0;font-size:24px;font-weight:800}
+    .handle{opacity:.95;margin-top:4px}
+    .bio{opacity:.95;margin:12px auto 0 auto;font-size:14px;max-width:560px;line-height:1.5}
+    .links{padding:24px 24px 12px 24px}
+    .btn{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:12px;padding:14px 16px;border:1px solid #e5e7eb;text-decoration:none;background:#f9fafb;margin-bottom:10px;transition:.15s;cursor:pointer}
+    .btn:hover{background:#f3f4f6}
+    .btn.primary{background:var(--accent);color:white;border-color:transparent}
+    .btn.primary:hover{background:var(--accent-hover)}
+    .left{display:flex;align-items:center;gap:12px}
+    .icon{font-size:18px;width:20px}
+    .note{font-size:12px;opacity:.8}
+    .copyrow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    @media (min-width:640px){.copyrow{grid-template-columns:repeat(3,1fr);}}
+    .copybox{font-size:14px;background:white;border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+    .copybox span:first-child{color:#374151}
+    .copybox strong{color:#111827;margin-right:6px}
+    .tip{margin:8px 24px 24px 24px;text-align:center;color:#6b7280;font-size:12px}
+    .footer{margin-top:10px;text-align:center;color:#6b7280;font-size:12px}
+    .badgelang{display:inline-flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:12px;opacity:.95}
+    .badge{background:rgba(255,255,255,.25);padding:2px 8px;border-radius:9999px}
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal.show{display:flex}
+    .modal .box{background:white;border-radius:16px;overflow:hidden;max-width:420px;width:100%;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+    .modal .head{background:var(--accent);color:white;padding:14px 16px;font-weight:700;font-size:14px}
+    .modal .body{padding:16px}
+    .qr{width:260px;height:260px;border:1px solid #e5e7eb;border-radius:12px;object-fit:contain;display:block;margin:0 auto}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .smallbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 12px;border:none;background:var(--accent);color:white;font-size:14px;cursor:pointer}
+    .smallbtn:hover{background:var(--accent-hover)}
+    .close{margin-top:10px;width:100%;background:transparent;border:none;color:#374151;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="card">
+      <header class="header">
+        <div class="avatar" id="avatar">YSPC</div>
+        <h1 id="name">GST Support Center</h1>
+        <div class="handle" id="handle">SupportCenter</div>
+        <div class="badgelang">
+          <span class="badge">日本語</span><span class="badge">English</span>
+        </div>
+        <div class="bio" id="bio">
+          <div><strong>JP:</strong> GSTサポートセンター — LINE・WhatsApp・WeChat・Zalo・Facebookでお問い合わせください。</div>
+          <div style="margin-top:6px;"><strong>EN:</strong> GST Support Center — Contact us via LINE, WhatsApp, WeChat, Zalo, or Facebook.</div>
+        </div>
+      </header>
+
+      <section class="links" id="links"></section>
+
+      <div class="copyrow">
+        <button class="copybox" data-copy="line">
+          <span><strong>LINE ID / ラインID:</strong><span id="lineIdText"></span></span>
+          <span class="copylabel">Copy</span>
+        </button>
+        <button class="copybox" data-copy="wechat">
+          <span><strong>WeChat ID / ウィーチャットID:</strong><span id="wechatIdText"></span></span>
+          <span class="copylabel">Copy</span>
+        </button>
+        <button class="copybox" data-copy="email">
+          <span><strong>Email:</strong><span id="emailText"></span></span>
+          <span class="copylabel">Copy</span>
+        </button>
+      </div>
+
+      <p class="tip">JP: LINEでID検索を有効にしてください。 / EN: Please enable LINE ID search in settings.</p>
+      <p class="footer">© <span id="year"></span> — GST Support Center</p>
+    </main>
+  </div>
+
+  <!-- Generic QR Modal (for Facebook QR now) -->
+  <div class="modal" id="qrModal" aria-hidden="true">
+    <div class="box">
+      <div class="head" id="qrHead">QR</div>
+      <div class="body">
+        <img class="qr" id="qrImg" alt="QR">
+        <div class="row">
+          <button class="smallbtn" id="copyQrText">Copy Text</button>
+          <a class="smallbtn" id="downloadQr" download>Download QR</a>
+        </div>
+        <button class="close" id="closeModal">閉じる / Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==== CONFIG (JA/EN bilingual labels) ====
+    const config = {
+      title: "GST Support Center",
+      name: "SupportCenter",
+      avatarText: "YSPC",
+      contacts: {
+        phone: "+81 07091369979",     // WhatsApp / Phone (string kept as entered)
+        lineId: "t3dhun",
+        wechatId: "(+81)7091369979",
+        email: "support@example.com",
+        zalo: "(+81)7091369979",
+      },
+      qrItems: [
+        { key: "zalo", labelJP: "Zalo（QR）", labelEN: "Zalo (QR)", img: "zalo_qr.png", text: "Zalo QR", downloadName: "zalo_qr.png" },
+        // Facebook QR using uploaded image
+        { key: "facebook", labelJP: "Facebook（QR）", labelEN: "Facebook (QR)", img: "fb_qr.png", text: "Facebook QR", downloadName: "facebook_qr.png" },
+      ],
+      links: [
+        { type: "whatsapp", labelJP: "WhatsAppでチャット", labelEN: "Chat via WhatsApp", noteJP: "営業時間内に返信", noteEN: "Fast response in business hours" },
+        { type: "line",     labelJP: "LINEで追加",        labelEN: "Add on LINE",       noteJP: "日本在住の方におすすめ", noteEN: "Recommended in Japan" },
+        { type: "wechat",   labelJP: "WeChat（ID検索）",  labelEN: "WeChat (search by ID)" },
+        { type: "zalo",     labelJP: "Zaloで連絡",        labelEN: "Contact via Zalo" },
+        { type: "phone",    labelJP: "電話する",          labelEN: "Call" },
+        { type: "email",    labelJP: "メールする",        labelEN: "Send Email" },
+        // Facebook via QR modal
+        { type: "qr", key: "zalo" },
+        { type: "qr", key: "facebook" },
+      ]
+    };
+
+    function cleanNumber(n){ return (n||"").replace(/[^+0-9]/g, ""); }
+
+    function buildHref(item, c){
+      switch(item.type){
+        case "whatsapp": return "https://wa.me/" + encodeURIComponent(cleanNumber(c.phone));
+        case "line": return "https://line.me/ti/p/~" + encodeURIComponent(c.lineId||"");
+        case "phone": return "tel:" + cleanNumber(c.phone);
+        case "email": return "mailto:" + (c.email||"");
+        case "wechat": return "weixin://dl/chat?" + encodeURIComponent(c.wechatId||""); // Fallback: users can copy ID below
+        case "zalo": return "https://zalo.me/" + encodeURIComponent(cleanNumber(c.zalo));
+        default: return "#";
+      }
+    }
+
+    // Render header texts
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("lineIdText").textContent = " " + config.contacts.lineId;
+    document.getElementById("wechatIdText").textContent = " " + config.contacts.wechatId;
+    document.getElementById("emailText").textContent = " " + config.contacts.email;
+
+    // Render links
+    const linksEl = document.getElementById("links");
+    config.links.forEach(item => {
+      if(item.type === "qr"){
+        const qrConf = config.qrItems.find(q => q.key === item.key);
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.innerHTML = linkInner("🔳", qrConf ? (qrConf.labelJP + " / " + qrConf.labelEN) : "QR", "");
+        b.addEventListener("click", () => openQr(qrConf));
+        linksEl.appendChild(b);
+      } else {
+        const a = document.createElement("a");
+        a.className = "btn primary";
+        a.href = buildHref(item, config.contacts);
+        a.target = "_blank"; a.rel = "noopener";
+        const icon = iconFor(item.type);
+        const label = (item.labelJP||"") + " / " + (item.labelEN||"");
+        const note = [(item.noteJP||""), (item.noteEN||"")].filter(Boolean).join(" | ");
+        a.innerHTML = linkInner(icon, label, note, false);
+        linksEl.appendChild(a);
+      }
+    });
+
+    function linkInner(icon, label, note){
+      return `
+        <div class="left">
+          <span class="icon">${icon}</span>
+          <div>
+            <div style="font-weight:700">${label}</div>
+            ${note ? `<div class="note">${note}</div>` : ""}
+          </div>
+        </div>
+        <span class="note">Open</span>
+      `;
+    }
+
+    function iconFor(type){
+      const map = { whatsapp:"💬", line:"💚", wechat:"🟩", phone:"📞", email:"✉️", custom:"🔗", zalo:"💠" };
+      return map[type] || "🔗";
+    }
+
+    // Copy buttons
+    document.querySelectorAll(".copybox").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const field = btn.getAttribute("data-copy");
+        const v = field==="line" ? config.contacts.lineId :
+                  field==="wechat" ? config.contacts.wechatId :
+                  field==="email" ? config.contacts.email : "";
+        try{ await navigator.clipboard.writeText(v); }catch(e){}
+        const label = btn.querySelector(".copylabel");
+        label.textContent = "Copied";
+        label.style.color = "var(--accent)";
+        setTimeout(()=>{ label.textContent = "Copy"; label.style.color = ""; }, 1200);
+      });
+    });
+
+    // QR modal (for Facebook QR now)
+    const modal = document.getElementById("qrModal");
+    const qrImg = document.getElementById("qrImg");
+    const qrHead = document.getElementById("qrHead");
+    const copyQrText = document.getElementById("copyQrText");
+    const downloadQr = document.getElementById("downloadQr");
+    const closeModal = document.getElementById("closeModal");
+
+    function openQr(qrConf){
+      if(!qrConf) return;
+      qrImg.src = qrConf.img;
+      qrHead.textContent = qrConf.labelJP + " / " + qrConf.labelEN;
+      copyQrText.onclick = async () => {
+        try{ await navigator.clipboard.writeText(qrConf.text || ""); }catch(e){}
+        copyQrText.textContent = "Copied";
+        setTimeout(()=> copyQrText.textContent = "Copy Text", 1200);
+      };
+      downloadQr.href = qrConf.img;
+      downloadQr.download = qrConf.downloadName || "qr.png";
+      modal.classList.add("show");
+    }
+    closeModal.addEventListener("click", ()=> modal.classList.remove("show"));
+    modal.addEventListener("click", (e)=>{ if(e.target === modal) modal.classList.remove("show"); });
+  </script>
+</body>
+</html>
